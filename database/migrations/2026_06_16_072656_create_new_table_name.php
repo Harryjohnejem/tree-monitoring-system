@@ -11,8 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('new_table_name', function (Blueprint $table) {
+        Schema::create('trees', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('species');
+            $table->decimal('latitude', 10, 8);
+            $table->decimal('longitude', 11, 8);
+            $table->text('description')->nullable();
+            $table->string('image')->nullable();
+            $table->string('status')->default('healthy');
             $table->timestamps();
         });
     }
@@ -22,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('new_table_name');
+        Schema::dropIfExists('trees');
     }
 };
